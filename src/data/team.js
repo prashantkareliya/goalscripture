@@ -1,0 +1,38 @@
+export const TEAM_MEMBERS = [
+  {
+    id: "elena-rostova",
+    name: "Elena Rostova",
+    role: "Principal Systems Architect",
+    specialty: "Distributed APIs & Cloud",
+    bio: "12 years designing fault-tolerant backends and leading zero-downtime cloud migrations.",
+    initials: "ER",
+    tone: "forest",
+  },
+  {
+    id: "marcus-vance",
+    name: "Marcus Vance",
+    role: "Staff Frontend Engineer",
+    specialty: "React Architecture & Motion",
+    bio: "Obsessed with 60fps CSS transforms, clean component boundaries, and accessible UI.",
+    initials: "MV",
+    tone: "clay",
+  },
+  {
+    id: "sana-patel",
+    name: "Sana Patel",
+    role: "Head of Product Design",
+    specialty: "Design Systems & UX",
+    bio: "Translates complex enterprise workflows into calm, human-friendly interfaces.",
+    initials: "SP",
+    tone: "pine",
+  },
+  {
+    id: "jonah-klein",
+    name: "Jonah Klein",
+    role: "Lead Applied AI Engineer",
+    specialty: "Evaluation & RAG Pipelines",
+    bio: "Builds grounded, verifiable AI features with strict latency and cost guardrails.",
+    initials: "JK",
+    tone: "forest",
+  },
+];

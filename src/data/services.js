@@ -1,0 +1,138 @@
+export const SERVICES = [
+  {
+    id: "product-engineering",
+    slug: "product-engineering",
+    category: "Engineering",
+    title: "Web & Product Engineering",
+    tagline: "Fast, accessible React & Next.js applications built to last.",
+    description:
+      "We architect greenfield SaaS products and modernize legacy frontends using React Server Components, clean JSX modules, and disciplined folder boundaries.",
+    deliverables: [
+      "Next.js App Router & SSR/ISR architecture",
+      "Modular JSX component systems",
+      "Core Web Vitals optimization (LCP < 1.2s)",
+    ],
+    stack: ["React 19", "Next.js", "JavaScript", "Tailwind CSS"],
+    accent: "forest",
+    turnaround: "6–12 weeks",
+  },
+  {
+    id: "mobile-engineering",
+    slug: "mobile-engineering",
+    category: "Engineering",
+    title: "Cross-Platform Mobile Apps",
+    tagline: "Fluid iOS and Android experiences with shared business logic.",
+    description:
+      "We build field-ready mobile applications with offline-first sync, biometric auth, and 60fps native gestures for teams on the move.",
+    deliverables: [
+      "React Native & Expo production builds",
+      "Offline-tolerant local storage & sync",
+      "App Store & Play Store release automation",
+    ],
+    stack: ["React Native", "JSX", "SQLite", "Expo EAS"],
+    accent: "clay",
+    turnaround: "8–14 weeks",
+  },
+  {
+    id: "cloud-platform",
+    slug: "cloud-platform",
+    category: "Cloud & Security",
+    title: "Cloud & Platform Ops",
+    tagline: "Predictable infrastructure with zero-drama deployments.",
+    description:
+      "From multi-region Kubernetes clusters to serverless edge pipelines, we design observable, cost-aware infrastructure that scales with your traffic.",
+    deliverables: [
+      "Infrastructure as Code (Terraform / Pulumi)",
+      "CI/CD pipelines & preview environments",
+      "OpenTelemetry tracing & alerting",
+    ],
+    stack: ["AWS / GCP", "Docker", "Terraform", "GitHub Actions"],
+    accent: "pine",
+    turnaround: "4–8 weeks",
+  },
+  {
+    id: "cybersecurity",
+    slug: "cybersecurity",
+    category: "Cloud & Security",
+    title: "Cybersecurity & Compliance",
+    tagline: "Zero-trust architecture baked in from the first commit.",
+    description:
+      "We harden authentication flows, audit third-party dependencies, and prepare engineering teams for SOC 2 and HIPAA readiness.",
+    deliverables: [
+      "SSO, RBAC & passkey authentication",
+      "Threat modeling & OWASP Top 10 audits",
+      "Automated secret & dependency scanning",
+    ],
+    stack: ["OAuth 2.1", "OIDC", "SOC 2", "Cloudflare WAF"],
+    accent: "pine",
+    turnaround: "3–6 weeks",
+  },
+  {
+    id: "applied-ai",
+    slug: "applied-ai",
+    category: "AI & Data",
+    title: "Applied AI & Data Workflows",
+    tagline: "Practical automation grounded in your real business data.",
+    description:
+      "We integrate document intelligence, semantic search, and human-in-the-loop review queues without turning your product into a science experiment.",
+    deliverables: [
+      "RAG pipelines with source citations",
+      "Structured extraction & validation",
+      "Evaluation harnesses & cost guardrails",
+    ],
+    stack: ["Python", "PostgreSQL pgvector", "Next.js API", "Eval Suites"],
+    accent: "clay",
+    turnaround: "4–10 weeks",
+  },
+  {
+    id: "legacy-modernization",
+    slug: "legacy-modernization",
+    category: "AI & Data",
+    title: "API & Legacy Modernization",
+    tagline: "Untangle brittle monoliths without halting feature delivery.",
+    description:
+      "We strangle legacy systems incrementally—introducing clean API gateways, clear contracts, and zero-downtime database migrations.",
+    deliverables: [
+      "Strangler-fig migration roadmap",
+      "REST & GraphQL API gateways",
+      "Dual-write & rollback safety checks",
+    ],
+    stack: ["Node.js", "PostgreSQL", "GraphQL", "Redis"],
+    accent: "forest",
+    turnaround: "6–12 weeks",
+  },
+  {
+    id: "design-systems",
+    slug: "design-systems",
+    category: "Design & QA",
+    title: "Design Systems & UI Craft",
+    tagline: "Cohesive component libraries with thoughtful motion.",
+    description:
+      "We bridge design and engineering with WCAG-compliant UI primitives, token architecture, and GPU-friendly micro-interactions.",
+    deliverables: [
+      "Accessible headless & styled primitives",
+      "Motion guidelines & reduced-motion support",
+      "Interactive component documentation",
+    ],
+    stack: ["React", "CSS Transforms", "WCAG 2.2 AA", "Design Tokens"],
+    accent: "forest",
+    turnaround: "3–6 weeks",
+  },
+  {
+    id: "qa-reliability",
+    slug: "qa-reliability",
+    category: "Design & QA",
+    title: "QA Automation & Reliability",
+    tagline: "Ship every Friday with confidence in your test suite.",
+    description:
+      "We eliminate manual regression bottlenecks using deterministic end-to-end tests, synthetic monitors, and load-testing benchmarks.",
+    deliverables: [
+      "Playwright E2E & visual regression suites",
+      "k6 load & stress testing baselines",
+      "SLI/SLO dashboards & incident runbooks",
+    ],
+    stack: ["Playwright", "Vitest", "k6", "OpenTelemetry"],
+    accent: "clay",
+    turnaround: "3–5 weeks",
+  },
+];
