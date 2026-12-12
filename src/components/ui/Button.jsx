@@ -2,20 +2,18 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 const VARIANT_CLASSES = {
-  primary:
-    "bg-[var(--accent-forest)] text-[#FAF8F4] hover:bg-[var(--accent-forest-hover)] shadow-sm hover:shadow-md",
-  secondary:
-    "bg-[var(--accent-clay)] text-[#FAF8F4] hover:brightness-95 shadow-sm",
+  primary: "bg-brand text-white shadow-sm hover:bg-brand-dark",
   outline:
-    "border border-[var(--border-warm)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:border-[var(--accent-forest)] hover:bg-[var(--accent-mist)]/40",
-  ghost:
-    "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]",
+    "border border-line bg-white text-ink hover:border-brand hover:text-brand",
+  light: "bg-white text-navy hover:bg-brand-soft",
+  ghostLight:
+    "border border-white/25 text-white hover:border-white/60 hover:bg-white/5",
 };
 
 const SIZE_CLASSES = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-base",
+  sm: "h-10 px-4 text-sm",
+  md: "h-11 px-5 text-sm",
+  lg: "h-12 px-6 text-[0.95rem]",
 };
 
 export function Button({
@@ -27,15 +25,23 @@ export function Button({
   ...rest
 }) {
   const classes = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-forest)]",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className
   );
 
   if (href !== undefined) {
+    const external = /^(mailto:|tel:|https?:)/.test(href);
+    if (external) {
+      return (
+        <a href={href} className={classes} {...rest}>
+          {children}
+        </a>
+      );
+    }
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} {...rest}>
         {children}
       </Link>
     );

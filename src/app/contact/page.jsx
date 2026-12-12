@@ -1,81 +1,103 @@
-import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Container } from "@/components/layout/Container";
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
-import { COMPANY_INFO } from "@/data/company";
+import { Icon } from "@/components/ui/Icon";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { COMPANY_INFO, MAP_QUERY } from "@/data/company";
 
 export const metadata = {
-  title: "Contact",
+  title: "Contact Us",
   description:
-    "Start a software or cloud project with GoalScripture Technologies.",
+    "Contact GoalScripture Technologies in Nikol, Ahmedabad. Call 099747 23326 or email goalscripture@gmail.com to discuss your software project.",
 };
+
+const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
+
+const DETAILS = [
+  {
+    icon: "phone",
+    label: "Phone",
+    value: COMPANY_INFO.phone,
+    href: `tel:${COMPANY_INFO.phoneHref}`,
+  },
+  {
+    icon: "mail",
+    label: "Email",
+    value: COMPANY_INFO.email,
+    href: `mailto:${COMPANY_INFO.email}`,
+  },
+];
 
 export default function ContactPage() {
   return (
-    <section className="py-10 sm:py-24">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <RevealOnScroll variant="up">
-              <Badge tone="sage">Start a Conversation</Badge>
-              <h1 className="mt-5 font-serif text-4xl font-medium tracking-tight text-[var(--ink-primary)] sm:text-5xl">
-                Tell us what you are building
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
-                Share a few details about your goals, timeline, and stack. A
-                principal architect will review your note and respond within one
-                business day.
-              </p>
-            </RevealOnScroll>
+    <>
+      <PageHeader
+        eyebrow="Contact us"
+        title="Let’s talk about your project"
+        description="Send us a message, call or email. Tell us a little about what you want to build and we will get back to you to discuss the next steps."
+      />
 
-            <RevealOnScroll variant="up" delayMs={120}>
-              <Card className="mt-8 grid gap-4 bg-[var(--bg-surface)] sm:grid-cols-2 lg:grid-cols-1">
+      <section className="py-12 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-5 lg:col-span-5">
+            {DETAILS.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="flex items-center gap-4 rounded-xl border border-line p-5 transition-colors hover:border-brand/50"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                  <Icon name={item.icon} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm text-muted">{item.label}</span>
+                  <span className="block break-all font-semibold text-ink">
+                    {item.value}
+                  </span>
+                </span>
+              </a>
+            ))}
+
+            <div className="overflow-hidden rounded-xl border border-line">
+              <div className="flex gap-4 p-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                  <Icon name="pin" />
+                </span>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-                    Direct Email
-                  </p>
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="mt-1 block break-all text-sm font-medium text-[var(--ink-primary)] hover:text-[var(--accent-forest)]"
-                  >
-                    {COMPANY_INFO.email}
-                  </a>
-                </div>
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-                    Phone
-                  </p>
-                  <a
-                    href={`tel:${COMPANY_INFO.phoneHref}`}
-                    className="mt-1 block whitespace-nowrap text-sm font-medium text-[var(--ink-primary)] hover:text-[var(--accent-forest)]"
-                  >
-                    {COMPANY_INFO.phone}
-                  </a>
-                </div>
-                <div className="sm:col-span-2 lg:col-span-1">
-                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-                    Studio Address
-                  </p>
-                  <address className="mt-1 text-sm font-medium not-italic leading-relaxed text-[var(--ink-primary)]">
+                  <p className="text-sm text-muted">Office address</p>
+                  <address className="mt-0.5 font-semibold not-italic leading-7 text-ink">
                     {COMPANY_INFO.address.map((line) => (
                       <span key={line} className="block">
                         {line}
                       </span>
                     ))}
                   </address>
+                  <a
+                    href={MAP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-dark"
+                  >
+                    Get directions
+                    <Icon name="arrow" className="h-4 w-4" />
+                  </a>
                 </div>
-              </Card>
-            </RevealOnScroll>
+              </div>
+              <iframe
+                title={`Map showing ${COMPANY_INFO.name} office location`}
+                src={MAP_SRC}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-64 w-full border-0 border-t border-line"
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-7">
-            <RevealOnScroll variant="scale-rotate" delayMs={140}>
-              <ContactForm />
-            </RevealOnScroll>
+            <ContactForm />
           </div>
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+    </>
   );
 }

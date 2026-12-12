@@ -1,46 +1,44 @@
-import { CursorSpotlight } from "@/components/animations/CursorSpotlight";
-import { MagneticButton } from "@/components/animations/MagneticButton";
-import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { COMPANY_INFO } from "@/data/company";
 
 export function CtaBanner() {
   return (
-    <section className="pb-16 pt-6 sm:pb-24 sm:pt-8">
+    <section className="py-16 sm:py-20">
       <Container>
-        <RevealOnScroll variant="scale-rotate">
-          <CursorSpotlight
-            tone="clay"
-            className="rounded-3xl border border-[var(--border-warm)] bg-[var(--bg-surface)] px-5 py-10 sm:rounded-[2.25rem] sm:px-14 sm:py-16"
-          >
-            <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-xl">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-clay)]">
-                  Ready When You Are
-                </p>
-                <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[var(--ink-primary)] sm:text-4xl">
-                  Have a product roadmap that needs steady hands?
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                  Tell us what you are building. We will reply within one
-                  business day with a candid architectural perspective.
-                </p>
-              </div>
-
-              <MagneticButton strength={18} className="w-full shrink-0 sm:w-auto">
-                <Button href="/contact" size="lg" className="w-full sm:w-auto">
-                  Request a Proposal
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </Button>
-              </MagneticButton>
+        <div className="relative overflow-hidden rounded-2xl bg-navy px-6 py-10 sm:px-12 sm:py-14">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand/25 blur-3xl"
+          />
+          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+                Have a project in mind?
+              </h2>
+              <p className="mt-3 text-base leading-7 text-white/70">
+                Tell us about it. We will get back to you to discuss your
+                requirements and the next steps.
+              </p>
             </div>
-          </CursorSpotlight>
-        </RevealOnScroll>
+
+            <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+              <Button href="/contact" variant="light" size="lg">
+                Contact us
+                <Icon name="arrow" className="h-4 w-4" />
+              </Button>
+              <Button
+                href={`tel:${COMPANY_INFO.phoneHref}`}
+                variant="ghostLight"
+                size="lg"
+              >
+                <Icon name="phone" className="h-4 w-4" />
+                {COMPANY_INFO.phone}
+              </Button>
+            </div>
+          </div>
+        </div>
       </Container>
     </section>
   );

@@ -1,11 +1,12 @@
 export const COMPANY_INFO = {
   name: "GoalScripture Technologies",
-  tagline: "Precision software engineering and cloud solutions.",
+  shortName: "GoalScripture",
+  tagline: "Software development company in Ahmedabad",
   email: "goalscripture@gmail.com",
   phone: "099747 23326",
   // International format for tel: links (India, leading trunk 0 dropped).
   phoneHref: "+919974723326",
-  // Short form used where space is tight (footer).
+  // Short form used where space is tight.
   location: "Nikol, Ahmedabad",
   address: [
     "Hindva Pride, 104, Amar Jawan Cir,",
@@ -15,117 +16,82 @@ export const COMPANY_INFO = {
   founded: 2025,
 };
 
-export const HERO_MORPH_WORDS = [
-  "cloud platforms",
-  "resilient APIs",
-  "human-first apps",
-  "AI workflows",
-];
+export const MAP_QUERY =
+  "Hindva Pride, Amar Jawan Circle, Nikol, Ahmedabad, Gujarat 380049";
 
-export const TECH_STACK_MARQUEE = [
-  "React & Next.js",
-  "Cloud Architecture",
-  "AWS & GCP",
-  "Kubernetes",
-  "Cybersecurity",
-  "CI/CD Automation",
-  "PostgreSQL",
-  "API Integration",
-  "Applied AI",
-  "24/7 Managed Ops",
-  "Design Systems",
-  "Zero-Trust Auth",
-];
-
-export const COMPANY_METRICS = [
+export const REASONS = [
   {
-    id: "projects",
-    value: 68,
-    suffix: "+",
-    label: "Production Launches",
-    detail: "Web platforms, internal tools, and customer-facing apps shipped on time.",
+    title: "Direct access to the team",
+    body: "You speak with the developers and designers working on your project, not a chain of intermediaries.",
   },
   {
-    id: "uptime",
-    value: 99,
-    suffix: ".98%",
-    label: "Measured Uptime",
-    detail: "Across managed cloud environments and mission-critical APIs.",
+    title: "Clear scope and pricing",
+    body: "Every project starts with a written proposal covering features, timeline and cost, so you know what to expect.",
   },
   {
-    id: "retention",
-    value: 94,
-    suffix: "%",
-    label: "Client Retention",
-    detail: "Partners who stay with us beyond their initial product release.",
+    title: "Regular progress updates",
+    body: "You see working software at each milestone and can give feedback while there is still time to act on it.",
   },
   {
-    id: "engineers",
-    value: 32,
-    suffix: "",
-    label: "Senior Specialists",
-    detail: "Staff engineers, product designers, and cloud architects.",
+    title: "You own everything",
+    body: "Source code, cloud accounts and documentation belong to you, so your own team can take over at any time.",
+  },
+  {
+    title: "Support after launch",
+    body: "We stay available for fixes, updates and new features once your product is live.",
+  },
+  {
+    title: "Proven technology",
+    body: "We use established tools such as React, Next.js, Node.js and AWS that are well supported and easy to hire for.",
   },
 ];
 
 export const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Discovery & Architecture",
-    duration: "Week 1–2",
+    title: "Discovery",
     description:
-      "We audit your existing stack, interview stakeholders, and map out domain boundaries before writing a single line of production code.",
-    artifact: "System Blueprint & Milestone Plan",
+      "We learn about your business, users and goals, review any existing systems, and agree on what needs to be built.",
   },
   {
     step: "02",
-    title: "Design & Interactive Prototyping",
-    duration: "Week 3–4",
+    title: "Design",
     description:
-      "Accessible component tokens, natural typography, and clickable React prototypes so your team can feel the product early.",
-    artifact: "Live Component Sandbox",
+      "Wireframes and visual designs show how the product will look and work before development begins.",
   },
   {
     step: "03",
-    title: "Iterative Full-Stack Delivery",
-    duration: "Week 5–10",
+    title: "Development and testing",
     description:
-      "Weekly production-ready drops with automated checks, integration tests, and clean PRs your own engineers will enjoy reading.",
-    artifact: "Tested Releases Every Friday",
+      "We build in short milestones, test as we go and share working versions with you for feedback.",
   },
   {
     step: "04",
-    title: "Observability & Handover",
-    duration: "Launch & Beyond",
+    title: "Launch and support",
     description:
-      "Runbooks, telemetry dashboards, and team workshops so you own the system with zero vendor lock-in.",
-    artifact: "Runbooks & Telemetry Suite",
+      "We deploy to production, hand over documentation and access, and continue with maintenance as needed.",
   },
 ];
 
-export const TESTIMONIALS = [
+export const TECHNOLOGIES = [
   {
-    id: "t1",
-    quote:
-      "Kestrel replaced three fragile legacy portals with one calm, fast Next.js workspace. Our support tickets dropped by 41% in the first quarter.",
-    author: "Nadia Al-Mansoor",
-    role: "VP of Operations",
-    company: "Northwind Logistics",
+    group: "Web",
+    items: ["React", "Next.js", "Tailwind CSS", "JavaScript"],
   },
   {
-    id: "t2",
-    quote:
-      "What stood out wasn't just their React craft—it was the discipline in how they structured the codebase. Our internal team onboarded in two days.",
-    author: "David Lindqvist",
-    role: "CTO",
-    company: "Hearthstone Health",
+    group: "Mobile",
+    items: ["React Native", "Expo", "SQLite"],
   },
   {
-    id: "t3",
-    quote:
-      "They treated our cloud migration like surgery: zero downtime, clear communication every Tuesday, and measurable cost savings.",
-    author: "Priya Nair",
-    role: "Director of Platform",
-    company: "Canopy Financial",
+    group: "Backend",
+    items: ["Node.js", "Python", "PostgreSQL", "GraphQL", "Redis"],
+  },
+  {
+    group: "Cloud & DevOps",
+    items: ["AWS", "Google Cloud", "Docker", "Kubernetes", "Terraform", "GitHub Actions"],
+  },
+  {
+    group: "Testing",
+    items: ["Playwright", "Vitest", "k6", "OpenTelemetry"],
   },
 ];

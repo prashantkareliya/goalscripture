@@ -1,72 +1,116 @@
-import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import { Container } from "@/components/layout/Container";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { MetricsSection } from "@/components/sections/MetricsSection";
-import { TeamSection } from "@/components/sections/TeamSection";
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
+import { ReasonsSection } from "@/components/sections/ReasonsSection";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { COMPANY_INFO } from "@/data/company";
 
 export const metadata = {
-  title: "About",
+  title: "About Us",
   description:
-    "Meet the senior engineers and designers behind GoalScripture Technologies.",
+    "GoalScripture Technologies is a software development company founded in 2025 in Nikol, Ahmedabad, working with businesses in India and abroad.",
 };
 
 const PRINCIPLES = [
   {
-    title: "Architecture Built to Scale",
-    body: "We design modular web platforms and cloud systems that stay fast, predictable, and easy to extend as your business grows.",
+    title: "Built to grow with you",
+    body: "We plan the architecture before we write code, so your software stays fast and easy to extend as your business grows.",
   },
   {
-    title: "Security & Reliability First",
-    body: "Zero-trust access controls, automated testing, and 24/7 observability are baked into every release from day one.",
+    title: "Security and testing from the start",
+    body: "Access control, automated tests and monitoring are part of every project, not something added at the end.",
   },
   {
-    title: "Full Ownership, Zero Lock-In",
-    body: "You own every repository, cloud account, and runbook—giving your internal team complete long-term independence.",
+    title: "Transparent and accountable",
+    body: "You get honest estimates, regular updates and direct answers, including when something changes.",
   },
+];
+
+const FACTS = [
+  { label: "Founded", value: String(COMPANY_INFO.founded) },
+  { label: "Headquarters", value: "Nikol, Ahmedabad, Gujarat" },
+  { label: "Clients", value: "India and international" },
+  { label: "Focus", value: "Web, mobile, cloud and AI" },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="pt-10 pb-6 sm:pt-16 sm:pb-10">
-        <Container>
-          <RevealOnScroll variant="up" className="max-w-3xl">
-            <Badge tone="sage">Founded 2019</Badge>
-            <h1 className="mt-5 font-serif text-4xl font-medium tracking-tight text-[var(--ink-primary)] sm:text-5xl">
-              An independent studio built by senior builders
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
-              GoalScripture Technologies started with a simple frustration: too
-              many IT consultancies optimize for billable hours instead of clean,
-              maintainable software. We stay intentionally small so every client
-              works directly with principal-level talent.
-            </p>
-          </RevealOnScroll>
+      <PageHeader
+        eyebrow="About us"
+        title="About GoalScripture Technologies"
+        description={`${COMPANY_INFO.name} is a software development company based in Ahmedabad. We build web applications, mobile apps and cloud solutions for businesses in India and around the world.`}
+      />
 
-          <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 md:grid-cols-3">
+      <section className="py-16 sm:py-24">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHeading eyebrow="Our story" title="Who we are" />
+            <div className="mt-6 space-y-5 text-base leading-8 text-body sm:text-[1.05rem]">
+              <p>
+                We started GoalScripture Technologies in {COMPANY_INFO.founded}{" "}
+                with a simple aim: to give businesses a technology partner
+                they can rely on, one that writes clean, well-documented
+                software and stays involved after launch.
+              </p>
+              <p>
+                We are a small team of developers and designers, and that is a
+                deliberate choice. You work directly with the people building
+                your product, decisions are made quickly, and nothing gets lost
+                between account managers and engineers.
+              </p>
+              <p>
+                From our office in Nikol, Ahmedabad, we work with clients
+                across India and abroad, on fixed-scope projects as well as
+                long-term development and support.
+              </p>
+            </div>
+          </div>
+
+          <aside className="lg:col-span-5">
+            <dl className="divide-y divide-line rounded-xl border border-line bg-surface">
+              {FACTS.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="flex items-baseline justify-between gap-6 px-6 py-4"
+                >
+                  <dt className="text-sm text-muted">{fact.label}</dt>
+                  <dd className="text-right text-sm font-semibold text-ink">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </Container>
+      </section>
+
+      <section className="border-t border-line py-16 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Our principles"
+            title="How we approach every project"
+          />
+          <div className="mt-10 grid gap-5 md:grid-cols-3 sm:mt-12">
             {PRINCIPLES.map((item, idx) => (
-              <RevealOnScroll key={item.title} variant="tilt-up" delayMs={idx * 90}>
-                <Card className="h-full">
-                  <p className="font-mono text-xs font-semibold text-[var(--accent-clay)]">
-                    0{idx + 1}
-                  </p>
-                  <h2 className="mt-3 font-serif text-xl font-medium text-[var(--ink-primary)]">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {item.body}
-                  </p>
-                </Card>
-              </RevealOnScroll>
+              <div
+                key={item.title}
+                className="rounded-xl border border-line bg-white p-6 sm:p-7"
+              >
+                <p className="text-sm font-semibold text-brand">0{idx + 1}</p>
+                <h3 className="mt-3 text-lg font-semibold text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[0.95rem] leading-7 text-body">
+                  {item.body}
+                </p>
+              </div>
             ))}
           </div>
         </Container>
       </section>
 
-      <MetricsSection />
-      <TeamSection />
+      <ReasonsSection />
       <CtaBanner />
     </>
   );

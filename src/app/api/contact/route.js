@@ -7,9 +7,9 @@ export async function POST(request) {
     const payload = {
       name: body.name ?? "",
       email: body.email ?? "",
+      phone: body.phone ?? "",
       company: body.company ?? "",
       service: body.service ?? "",
-      budget: body.budget ?? "",
       message: body.message ?? "",
     };
 
@@ -25,16 +25,19 @@ export async function POST(request) {
       );
     }
 
+    // TODO: deliver the enquiry (e.g. send an email or save it). Until this is
+    // connected, submissions are validated but not stored anywhere.
+
     return NextResponse.json(
       {
         ok: true,
-        message: `Thank you, ${payload.name}. A principal engineer will follow up at ${payload.email} within one business day.`,
+        message: `We have received your message and will reply to ${payload.email.trim()} as soon as possible.`,
       },
       { status: 201 }
     );
   } catch {
     return NextResponse.json(
-      { ok: false, message: "Invalid JSON payload." },
+      { ok: false, message: "Invalid request." },
       { status: 400 }
     );
   }

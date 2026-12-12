@@ -1,36 +1,24 @@
 @import "tailwindcss";
 
-:root {
-  --bg-canvas: #ffffff;
-  --bg-surface: #f4f6ff;
-  --bg-elevated: #ffffff;
-  --bg-pine: #071438;
-  --ink-primary: #071438;
-  --ink-secondary: #435070;
-  --ink-muted: #6c7899;
-  --accent-forest: #364eff;
-  --accent-forest-hover: #2438d9;
-  --accent-clay: #1b2db3;
-  --accent-mist: #e9eeff;
-  --border-warm: #dce2f7;
+/*
+ * Brand palette, taken from the logo: periwinkle blue + deep navy, with
+ * neutral slate greys for text and surfaces.
+ */
+@theme {
+  --color-brand: #3b4cf0;
+  --color-brand-dark: #2b39c9;
+  --color-brand-soft: #eef0fe;
+  --color-navy: #0b1638;
+  --color-navy-light: #16244f;
+  --color-ink: #0f1b3d;
+  --color-body: #4a5572;
+  --color-muted: #6b7591;
+  --color-line: #e3e7f0;
+  --color-surface: #f6f8fc;
 }
 
 @theme inline {
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-pine: var(--bg-pine);
-  --color-ink: var(--ink-primary);
-  --color-ink-secondary: var(--ink-secondary);
-  --color-ink-muted: var(--ink-muted);
-  --color-forest: var(--accent-forest);
-  --color-forest-hover: var(--accent-forest-hover);
-  --color-clay: var(--accent-clay);
-  --color-mist: var(--accent-mist);
-  --color-warm-border: var(--border-warm);
-  --font-sans: var(--font-jakarta);
-  --font-serif: var(--font-fraunces);
-  --font-mono: var(--font-jetbrains);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -39,22 +27,21 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* Keep anchor targets clear of the sticky header. */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: var(--color-body);
+  font-family: var(--font-sans);
   overflow-x: hidden;
   overflow-wrap: break-word;
 }
 
 /*
- * `overflow-x: hidden` on body alone is ignored by iOS Safari, so off-canvas
- * reveal animations could still cause sideways scrolling on phones. `clip`
- * prevents that without creating a scroll container, so the sticky header
- * keeps working.
+ * `overflow-x: hidden` on body alone is ignored by iOS Safari. `clip`
+ * prevents sideways scrolling without creating a scroll container, so the
+ * sticky header keeps working.
  */
 @supports (overflow: clip) {
   html,
@@ -63,99 +50,13 @@ body {
   }
 }
 
-/* Subtle dot-grid texture for a clean engineering feel */
-.paper-grain {
-  background-image: radial-gradient(rgba(46, 78, 255, 0.055) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
-@keyframes morph-float {
-  0%,
-  100% {
-    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  33% {
-    border-radius: 62% 38% 44% 56% / 58% 36% 64% 42%;
-    transform: translate3d(14px, -18px, 0) rotate(6deg) scale(1.04);
-  }
-  66% {
-    border-radius: 35% 65% 52% 48% / 40% 62% 38% 60%;
-    transform: translate3d(-10px, 12px, 0) rotate(-5deg) scale(0.97);
-  }
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes subtle-pulse-ring {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-@keyframes float-gentle {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-.animate-morph-float {
-  animation: morph-float 14s ease-in-out infinite;
-}
-
-.animate-marquee {
-  animation: marquee-scroll 34s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-.animate-pulse-ring {
-  animation: subtle-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.animate-float-gentle {
-  animation: float-gentle 5.5s ease-in-out infinite;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.perspective-1000 {
-  perspective: 1000px;
+::selection {
+  background-color: var(--color-brand-soft);
+  color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .animate-morph-float,
-  .animate-marquee,
-  .animate-pulse-ring,
-  .animate-float-gentle {
-    animation: none !important;
   }
 }

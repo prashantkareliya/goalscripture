@@ -1,5 +1,4 @@
-import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import { ScrollProgressBar } from "@/components/animations/ScrollProgressBar";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { COMPANY_INFO } from "@/data/company";
@@ -10,23 +9,13 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-});
-
 export const metadata = {
   title: {
-    default: `${COMPANY_INFO.name} — ${COMPANY_INFO.tagline}`,
-    template: `%s · ${COMPANY_INFO.name}`,
+    default: `${COMPANY_INFO.name} | Software Development Company in Ahmedabad`,
+    template: `%s | ${COMPANY_INFO.name}`,
   },
   description:
-    "Independent IT & software engineering studio building React, Next.js, cloud infrastructure, and applied AI products.",
+    "GoalScripture Technologies is a software development company in Ahmedabad building web applications, mobile apps, cloud infrastructure and AI integrations for businesses in India and abroad.",
 };
 
 // Next.js already emits `width=device-width, initial-scale=1`; this only adds
@@ -40,13 +29,9 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${fraunces.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${jakarta.variable} h-full antialiased`}
     >
-      <body
-        suppressHydrationWarning
-        className="paper-grain flex min-h-full flex-col"
-      >
-        <ScrollProgressBar />
+      <body suppressHydrationWarning className="flex min-h-full flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
