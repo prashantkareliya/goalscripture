@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 
@@ -13,9 +14,13 @@ export function ParallaxLayer({
   const ref = useRef(null);
   const [offset, setOffset] = useState(0);
   const reducedMotion = useReducedMotion();
+  // Below lg the layer is stacked under other content, so drifting it would
+  // push it into neighbouring sections.
+  const isWide = useMediaQuery("(min-width: 1024px)");
+  const disabled = reducedMotion || !isWide;
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (disabled) return;
     let rafId = 0;
 
     const measure = () => {
@@ -38,9 +43,9 @@ export function ParallaxLayer({
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [speed, reducedMotion]);
+  }, [speed, disabled]);
 
-  if (reducedMotion) {
+  if (disabled) {
     return <div className={className}>{children}</div>;
   }
 

@@ -29,6 +29,12 @@ export const metadata = {
     "Independent IT & software engineering studio building React, Next.js, cloud infrastructure, and applied AI products.",
 };
 
+// Next.js already emits `width=device-width, initial-scale=1`; this only adds
+// the browser-chrome colour on mobile.
+export const viewport = {
+  themeColor: "#ffffff",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html

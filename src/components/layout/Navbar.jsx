@@ -22,6 +22,21 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile menu on Escape, or once the viewport grows to desktop size.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setMobileOpen(false);
+    const onKey = (event) => event.key === "Escape" && close();
+    const onChange = (event) => event.matches && close();
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onChange);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onChange);
+    };
+  }, [mobileOpen]);
+
   return (
     <header
       className={cn(
@@ -31,19 +46,20 @@ export function Navbar() {
           : "bg-transparent"
       )}
     >
-      <Container className="flex h-18 items-center justify-between">
+      <Container className="flex h-16 items-center justify-between gap-4 sm:h-18">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-forest)]"
+          onClick={() => setMobileOpen(false)}
+          className="group inline-flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-forest)]"
         >
           <img
             src="/images/logos/logo-horizontal.png"
             alt={COMPANY_INFO.name}
-            className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-10"
+            className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-10"
           />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const active =
               item.href === "/"
@@ -67,9 +83,9 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <MagneticButton strength={14}>
-            <Button href="/contact" size="sm">
+            <Button href="/contact" size="sm" className="whitespace-nowrap">
               Start a Project
               <span
                 aria-hidden="true"
@@ -85,8 +101,9 @@ export function Navbar() {
           type="button"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-warm)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-warm)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] lg:hidden"
         >
           <span className="sr-only">Menu</span>
           <div className="flex w-4 flex-col gap-1.5">
@@ -113,9 +130,15 @@ export function Navbar() {
       </Container>
 
       <div
+        id="mobile-navigation"
+        inert={!mobileOpen}
         className={cn(
-          "overflow-hidden border-b border-[var(--border-warm)] bg-[var(--bg-canvas)] transition-all duration-300 md:hidden",
-          mobileOpen ? "max-h-96 opacity-100" : "max-h-0 border-b-0 opacity-0"
+          "border-b border-[var(--border-warm)] bg-[var(--bg-canvas)] transition-all duration-300 lg:hidden",
+          // Cap at the space below the header so the menu stays scrollable on
+          // short screens (e.g. phones in landscape).
+          mobileOpen
+            ? "max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain opacity-100"
+            : "max-h-0 overflow-hidden border-b-0 opacity-0"
         )}
       >
         <Container className="flex flex-col gap-1 py-4">
@@ -131,7 +154,7 @@ export function Navbar() {
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors",
+                  "rounded-2xl px-4 py-3 text-base font-medium transition-colors",
                   active
                     ? "bg-[var(--accent-mist)] text-[var(--accent-forest)]"
                     : "text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)]"

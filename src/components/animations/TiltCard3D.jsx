@@ -1,6 +1,7 @@
 "use client";
 
 import { useMousePosition } from "@/hooks/useMousePosition";
+import { useCanHover } from "@/hooks/useMediaQuery";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 
@@ -12,15 +13,18 @@ export function TiltCard3D({
 }) {
   const { pointer, onMouseMove, onMouseLeave } = useMousePosition();
   const reducedMotion = useReducedMotion();
+  const canHover = useCanHover();
+  // Touch screens fire emulated mouse events on tap, which would leave the card stuck mid-tilt.
+  const interactive = canHover && !reducedMotion;
 
-  const rotateX = pointer.active && !reducedMotion ? -pointer.py * maxTiltDeg * 2 : 0;
-  const rotateY = pointer.active && !reducedMotion ? pointer.px * maxTiltDeg * 2 : 0;
-  const scale = pointer.active && !reducedMotion ? 1.015 : 1;
+  const rotateX = pointer.active && interactive ? -pointer.py * maxTiltDeg * 2 : 0;
+  const rotateY = pointer.active && interactive ? pointer.px * maxTiltDeg * 2 : 0;
+  const scale = pointer.active && interactive ? 1.015 : 1;
 
   return (
     <div
-      onMouseMove={reducedMotion ? undefined : onMouseMove}
-      onMouseLeave={reducedMotion ? undefined : onMouseLeave}
+      onMouseMove={interactive ? onMouseMove : undefined}
+      onMouseLeave={interactive ? onMouseLeave : undefined}
       className={cn("perspective-1000 relative", className)}
     >
       <div
@@ -31,7 +35,7 @@ export function TiltCard3D({
       >
         {children}
 
-        {glare && !reducedMotion && (
+        {glare && interactive && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"

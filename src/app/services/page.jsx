@@ -14,7 +14,7 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="pt-16 pb-6">
+      <section className="pt-10 pb-0 sm:pt-16 sm:pb-6">
         <Container>
           <RevealOnScroll variant="up" className="max-w-2xl">
             <Badge tone="sage">Our Services</Badge>

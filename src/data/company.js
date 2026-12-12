@@ -1,8 +1,17 @@
 export const COMPANY_INFO = {
   name: "GoalScripture Technologies",
   tagline: "Precision software engineering and cloud solutions.",
-  email: "hello@goalscripture.com",
+  email: "goalscripture@gmail.com",
+  phone: "099747 23326",
+  // International format for tel: links (India, leading trunk 0 dropped).
+  phoneHref: "+919974723326",
+  // Short form used where space is tight (footer).
   location: "Nikol, Ahmedabad",
+  address: [
+    "Hindva Pride, 104, Amar Jawan Cir,",
+    "nr. Sankalp School Road, Nikol,",
+    "Ahmedabad, Gujarat 380049",
+  ],
   founded: 2025,
 };
 

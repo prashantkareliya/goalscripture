@@ -6,8 +6,8 @@ import { FOOTER_COLUMNS } from "@/data/navigation";
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-[#182a57] bg-[var(--bg-pine)] text-[#e8efff]">
-      <Container className="py-16">
-        <div className="grid gap-12 md:grid-cols-12">
+      <Container className="py-12 sm:py-16">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
             <Link
               href="/"
@@ -23,12 +23,24 @@ export function Footer() {
               {COMPANY_INFO.tagline} We partner with product leaders to design,
               architect, and ship reliable web software.
             </p>
-            <p className="mt-5 font-mono text-xs text-[#7ba4ff]">
-              {COMPANY_INFO.location} · {COMPANY_INFO.email}
-            </p>
+            <address className="mt-5 flex flex-col items-start gap-1.5 font-mono text-xs not-italic text-[#7ba4ff]">
+              <span>{COMPANY_INFO.location}</span>
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                className="break-all transition-colors hover:text-white"
+              >
+                {COMPANY_INFO.email}
+              </a>
+              <a
+                href={`tel:${COMPANY_INFO.phoneHref}`}
+                className="whitespace-nowrap transition-colors hover:text-white"
+              >
+                {COMPANY_INFO.phone}
+              </a>
+            </address>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 md:col-span-7 md:justify-items-end">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:col-span-7 md:justify-items-end">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
                 <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#7ba4ff]">
@@ -39,7 +51,7 @@ export function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-[#d3def5] transition-colors duration-200 hover:text-white"
+                        className="inline-block py-0.5 text-sm text-[#d3def5] transition-colors duration-200 hover:text-white"
                       >
                         {link.label}
                       </Link>
@@ -51,7 +63,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#182a57] pt-6 text-xs text-[#8ea1cc] sm:flex-row sm:items-center">
+        <div className="mt-10 sm:mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#182a57] pt-6 text-xs text-[#8ea1cc] sm:flex-row sm:items-center">
           <p>
             © {COMPANY_INFO.founded}–2026 {COMPANY_INFO.name}. All rights
             reserved.

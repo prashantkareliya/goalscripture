@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/Button";
 
 export function CtaBanner() {
   return (
-    <section className="pb-24 pt-8">
+    <section className="pb-16 pt-6 sm:pb-24 sm:pt-8">
       <Container>
         <RevealOnScroll variant="scale-rotate">
           <CursorSpotlight
             tone="clay"
-            className="rounded-[2.25rem] border border-[var(--border-warm)] bg-[var(--bg-surface)] px-6 py-14 sm:px-14 sm:py-16"
+            className="rounded-3xl border border-[var(--border-warm)] bg-[var(--bg-surface)] px-5 py-10 sm:rounded-[2.25rem] sm:px-14 sm:py-16"
           >
             <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-xl">
@@ -27,8 +27,8 @@ export function CtaBanner() {
                 </p>
               </div>
 
-              <MagneticButton strength={18}>
-                <Button href="/contact" size="lg">
+              <MagneticButton strength={18} className="w-full shrink-0 sm:w-auto">
+                <Button href="/contact" size="lg" className="w-full sm:w-auto">
                   Request a Proposal
                   <span
                     aria-hidden="true"

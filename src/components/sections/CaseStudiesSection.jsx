@@ -26,7 +26,7 @@ export function CaseStudiesSection() {
   }, [selectedIndustry]);
 
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-14 sm:py-24">
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
@@ -49,7 +49,7 @@ export function CaseStudiesSection() {
                   aria-selected={active}
                   onClick={() => setSelectedIndustry(industry)}
                   className={cn(
-                    "rounded-full px-4 py-2 text-xs font-medium transition-all duration-300",
+                    "rounded-full px-4 py-2.5 text-xs font-medium transition-all duration-300 sm:py-2",
                     active
                       ? "bg-[var(--accent-forest)] text-[#FAF8F4] shadow-sm scale-[1.03]"
                       : "border border-[var(--border-warm)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--accent-forest)] hover:text-[var(--ink-primary)]"
@@ -62,7 +62,7 @@ export function CaseStudiesSection() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2">
           {filtered.map((project, idx) => (
             <RevealOnScroll
               key={project.id}
@@ -72,13 +72,16 @@ export function CaseStudiesSection() {
               <TiltCard3D maxTiltDeg={5} className="h-full">
                 <article
                   className={cn(
-                    "flex h-full flex-col justify-between rounded-3xl border border-[var(--border-warm)] p-7 shadow-[0_8px_32px_-16px_rgba(30,36,33,0.12)] transition-all duration-300 hover:border-[var(--accent-forest)]/45",
+                    "flex h-full flex-col justify-between rounded-3xl border border-[var(--border-warm)] p-5 sm:p-7 shadow-[0_8px_32px_-16px_rgba(30,36,33,0.12)] transition-all duration-300 hover:border-[var(--accent-forest)]/45",
                     TONE_BACKGROUNDS[project.paletteTone]
                   )}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <Badge tone={project.paletteTone === "clay" ? "clay" : "sage"}>
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                      <Badge
+                        tone={project.paletteTone === "clay" ? "clay" : "sage"}
+                        className="whitespace-nowrap"
+                      >
                         {project.industry}
                       </Badge>
                       <span className="font-mono text-xs text-[var(--ink-muted)]">
@@ -86,14 +89,14 @@ export function CaseStudiesSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-serif text-2xl font-medium text-[var(--ink-primary)]">
+                    <h3 className="mt-5 font-serif text-xl font-medium sm:text-2xl text-[var(--ink-primary)]">
                       {project.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {project.summary}
                     </p>
 
-                    <div className="mt-5 grid gap-3 rounded-2xl border border-[var(--border-warm)]/80 bg-[var(--bg-elevated)]/85 p-4 text-xs">
+                    <div className="mt-5 grid gap-3 rounded-2xl border border-[var(--border-warm)]/80 bg-[var(--bg-elevated)]/85 p-3.5 text-xs leading-relaxed sm:p-4">
                       <div>
                         <span className="font-mono font-semibold text-[var(--ink-muted)]">
                           CHALLENGE:{" "}

@@ -30,7 +30,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
-      <section className="pt-16 pb-10">
+      <section className="pt-10 pb-6 sm:pt-16 sm:pb-10">
         <Container>
           <RevealOnScroll variant="up" className="max-w-3xl">
             <Badge tone="sage">Founded 2019</Badge>
@@ -45,7 +45,7 @@ export default function AboutPage() {
             </p>
           </RevealOnScroll>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 md:grid-cols-3">
             {PRINCIPLES.map((item, idx) => (
               <RevealOnScroll key={item.title} variant="tilt-up" delayMs={idx * 90}>
                 <Card className="h-full">

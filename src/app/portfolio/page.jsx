@@ -13,7 +13,7 @@ export const metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <section className="pt-16 pb-4">
+      <section className="pt-10 pb-0 sm:pt-16 sm:pb-4">
         <Container>
           <RevealOnScroll variant="up" className="max-w-2xl">
             <Badge tone="clay">Case Studies</Badge>

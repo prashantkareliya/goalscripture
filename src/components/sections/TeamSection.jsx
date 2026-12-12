@@ -14,7 +14,7 @@ const AVATAR_TONES = {
 
 export function TeamSection() {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-14 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="Leadership"
@@ -22,7 +22,7 @@ export function TeamSection() {
           description="You never get handed off to a junior bench after signing. The architects who scope your system are the ones shipping it."
         />
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {TEAM_MEMBERS.map((member, idx) => (
             <RevealOnScroll
               key={member.id}

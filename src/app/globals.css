@@ -35,6 +35,11 @@
 
 html {
   scroll-behavior: smooth;
+  /* Stop mobile browsers from inflating font sizes in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Keep anchor targets clear of the sticky header. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -42,6 +47,20 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+/*
+ * `overflow-x: hidden` on body alone is ignored by iOS Safari, so off-canvas
+ * reveal animations could still cause sideways scrolling on phones. `clip`
+ * prevents that without creating a scroll container, so the sticky header
+ * keeps working.
+ */
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
 }
 
 /* Subtle dot-grid texture for a clean engineering feel */

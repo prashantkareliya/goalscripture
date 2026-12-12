@@ -14,7 +14,7 @@ export const metadata = {
 export default function BlogPage() {
   return (
     <>
-      <section className="py-16 sm:py-20">
+      <section className="py-10 sm:py-20">
         <Container>
           <RevealOnScroll variant="up" className="max-w-2xl">
             <Badge tone="sand">Engineering Journal</Badge>
@@ -27,13 +27,13 @@ export default function BlogPage() {
             </p>
           </RevealOnScroll>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2">
             {BLOG_POSTS.map((post, idx) => (
               <RevealOnScroll key={post.id} variant="up" delayMs={idx * 90}>
                 <TiltCard3D maxTiltDeg={5} className="h-full">
                   <Card className="flex h-full flex-col justify-between hover:border-[var(--accent-forest)]/45">
                     <div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <Badge tone={idx % 2 === 0 ? "sage" : "clay"}>
                           {post.category}
                         </Badge>
@@ -41,7 +41,7 @@ export default function BlogPage() {
                           {post.readTime}
                         </span>
                       </div>
-                      <h2 className="mt-5 font-serif text-2xl font-medium text-[var(--ink-primary)]">
+                      <h2 className="mt-5 font-serif text-xl font-medium sm:text-2xl text-[var(--ink-primary)]">
                         {post.title}
                       </h2>
                       <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -49,7 +49,7 @@ export default function BlogPage() {
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-[var(--border-warm)] pt-4 text-xs text-[var(--ink-muted)]">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[var(--border-warm)] pt-4 text-xs text-[var(--ink-muted)]">
                       <span className="font-medium text-[var(--ink-primary)]">
                         {post.author}
                       </span>

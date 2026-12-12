@@ -5,11 +5,11 @@ import { PROCESS_STEPS } from "@/data/company";
 
 export function ProcessTimeline() {
   return (
-    <section className="py-10">
+    <section className="py-6 sm:py-10">
       <Container>
         <CursorSpotlight
           tone="sage"
-          className="rounded-[2.25rem] bg-[var(--bg-pine)] px-6 py-16 text-[#f8faff] sm:px-12 sm:py-20"
+          className="rounded-3xl bg-[var(--bg-pine)] px-5 py-12 text-[#f8faff] sm:rounded-[2.25rem] sm:px-12 sm:py-20"
         >
           <RevealOnScroll variant="up" className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#8ea2ff]">
@@ -24,18 +24,18 @@ export function ProcessTimeline() {
             </p>
           </RevealOnScroll>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {PROCESS_STEPS.map((item, idx) => (
               <RevealOnScroll
                 key={item.step}
                 variant="tilt-up"
                 delayMs={idx * 110}
               >
-                <div className="group flex h-full flex-col justify-between rounded-3xl border border-[#1a2f6b] bg-[#0b1b4a]/90 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#6378ff]/70">
+                <div className="group flex h-full flex-col justify-between rounded-3xl border border-[#1a2f6b] bg-[#0b1b4a]/90 p-5 transition-all sm:p-6 duration-300 hover:-translate-y-1.5 hover:border-[#6378ff]/70">
                   <div>
-                    <div className="flex items-center justify-between font-mono text-xs">
+                    <div className="flex items-center justify-between gap-3 font-mono text-xs">
                       <span className="text-[#8ea2ff]">{item.step}</span>
-                      <span className="rounded-full bg-[#152966] px-2.5 py-0.5 text-[#d4ddfa]">
+                      <span className="whitespace-nowrap rounded-full bg-[#152966] px-2.5 py-0.5 text-[#d4ddfa]">
                         {item.duration}
                       </span>
                     </div>

@@ -60,7 +60,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-3xl border border-[#b8ceff] bg-[var(--accent-mist)]/70 p-8 text-center">
+      <div className="rounded-3xl border border-[#b8ceff] bg-[var(--accent-mist)]/70 p-6 text-center sm:p-8">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-forest)]">
           Inquiry Received
         </p>
@@ -84,7 +84,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-6 rounded-3xl border border-[var(--border-warm)] bg-[var(--bg-elevated)] p-7 shadow-[0_12px_36px_-18px_rgba(30,36,33,0.14)] sm:p-9"
+      className="space-y-6 rounded-3xl border border-[var(--border-warm)] bg-[var(--bg-elevated)] p-5 shadow-[0_12px_36px_-18px_rgba(30,36,33,0.14)] sm:p-9"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -100,7 +100,7 @@ export function ContactForm() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Alex Rivera"
-            className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent-forest)]"
+            className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--ink-primary)] outline-none sm:text-sm transition-colors focus:border-[var(--accent-forest)]"
           />
           {errors.name && (
             <p className="mt-1.5 text-xs text-[var(--accent-clay)]">{errors.name}</p>
@@ -120,7 +120,7 @@ export function ContactForm() {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="alex@company.com"
-            className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent-forest)]"
+            className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--ink-primary)] outline-none sm:text-sm transition-colors focus:border-[var(--accent-forest)]"
           />
           {errors.email && (
             <p className="mt-1.5 text-xs text-[var(--accent-clay)]">{errors.email}</p>
@@ -142,7 +142,7 @@ export function ContactForm() {
             value={form.company}
             onChange={(e) => setForm({ ...form, company: e.target.value })}
             placeholder="Northwind Labs"
-            className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent-forest)]"
+            className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--ink-primary)] outline-none sm:text-sm transition-colors focus:border-[var(--accent-forest)]"
           />
         </div>
 
@@ -157,7 +157,7 @@ export function ContactForm() {
             id="contact-service"
             value={form.service}
             onChange={(e) => setForm({ ...form, service: e.target.value })}
-            className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent-forest)]"
+            className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--ink-primary)] outline-none sm:text-sm transition-colors focus:border-[var(--accent-forest)]"
           >
             {SERVICES.map((svc) => (
               <option key={svc.id} value={svc.title}>
@@ -207,7 +207,7 @@ export function ContactForm() {
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           placeholder="Tell us about your timeline, current stack, and what success looks like..."
-          className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent-forest)]"
+          className="mt-2 w-full rounded-2xl border border-[var(--border-warm)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--ink-primary)] outline-none sm:text-sm transition-colors focus:border-[var(--accent-forest)]"
         />
         {errors.message && (
           <p className="mt-1.5 text-xs text-[var(--accent-clay)]">{errors.message}</p>
@@ -220,8 +220,13 @@ export function ContactForm() {
         </p>
       )}
 
-      <MagneticButton strength={12}>
-        <Button type="submit" size="lg" disabled={status === "submitting"}>
+      <MagneticButton strength={12} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={status === "submitting"}
+          className="w-full sm:w-auto"
+        >
           {status === "submitting" ? "Sending..." : "Send Project Inquiry"}
         </Button>
       </MagneticButton>

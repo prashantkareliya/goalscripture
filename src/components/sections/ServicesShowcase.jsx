@@ -27,7 +27,7 @@ export function ServicesShowcase() {
   }, [activeCategory]);
 
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-14 sm:py-24">
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
@@ -50,7 +50,7 @@ export function ServicesShowcase() {
                   aria-selected={active}
                   onClick={() => setActiveCategory(category)}
                   className={cn(
-                    "rounded-full px-4 py-2 text-xs font-medium transition-all duration-300",
+                    "rounded-full px-4 py-2.5 text-xs font-medium transition-all duration-300 sm:py-2",
                     active
                       ? "scale-[1.03] bg-[var(--accent-forest)] text-[#FAF8F4] shadow-sm"
                       : "border border-[var(--border-warm)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--accent-forest)] hover:text-[var(--ink-primary)]"
@@ -63,7 +63,7 @@ export function ServicesShowcase() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2">
           {filteredServices.map((service, idx) => (
             <RevealOnScroll
               key={service.id}
@@ -73,8 +73,8 @@ export function ServicesShowcase() {
               <TiltCard3D maxTiltDeg={5} className="h-full">
                 <Card className="flex h-full flex-col justify-between hover:border-[var(--accent-forest)]/45">
                   <div id={service.slug}>
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 flex-wrap items-center gap-2">
                         <Badge
                           tone={
                             service.accent === "clay"
@@ -90,12 +90,12 @@ export function ServicesShowcase() {
                           {service.category}
                         </span>
                       </div>
-                      <span className="font-mono text-xs text-[var(--ink-muted)]">
+                      <span className="mt-1 shrink-0 font-mono text-xs text-[var(--ink-muted)]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-serif text-2xl font-medium text-[var(--ink-primary)]">
+                    <h3 className="mt-5 font-serif text-xl font-medium sm:text-2xl text-[var(--ink-primary)]">
                       {service.title}
                     </h3>
                     <p className="mt-1.5 text-sm font-medium text-[var(--accent-forest)]">

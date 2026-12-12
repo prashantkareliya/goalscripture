@@ -13,9 +13,9 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-10 sm:py-24">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <RevealOnScroll variant="up">
               <Badge tone="sage">Start a Conversation</Badge>
@@ -30,22 +30,40 @@ export default function ContactPage() {
             </RevealOnScroll>
 
             <RevealOnScroll variant="up" delayMs={120}>
-              <Card className="mt-8 space-y-4 bg-[var(--bg-surface)]">
+              <Card className="mt-8 grid gap-4 bg-[var(--bg-surface)] sm:grid-cols-2 lg:grid-cols-1">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
                     Direct Email
                   </p>
-                  <p className="mt-1 text-sm font-medium text-[var(--ink-primary)]">
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="mt-1 block break-all text-sm font-medium text-[var(--ink-primary)] hover:text-[var(--accent-forest)]"
+                  >
                     {COMPANY_INFO.email}
-                  </p>
+                  </a>
                 </div>
                 <div>
                   <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-                    Studio Base
+                    Phone
                   </p>
-                  <p className="mt-1 text-sm font-medium text-[var(--ink-primary)]">
-                    {COMPANY_INFO.location}
+                  <a
+                    href={`tel:${COMPANY_INFO.phoneHref}`}
+                    className="mt-1 block whitespace-nowrap text-sm font-medium text-[var(--ink-primary)] hover:text-[var(--accent-forest)]"
+                  >
+                    {COMPANY_INFO.phone}
+                  </a>
+                </div>
+                <div className="sm:col-span-2 lg:col-span-1">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+                    Studio Address
                   </p>
+                  <address className="mt-1 text-sm font-medium not-italic leading-relaxed text-[var(--ink-primary)]">
+                    {COMPANY_INFO.address.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
                 </div>
               </Card>
             </RevealOnScroll>

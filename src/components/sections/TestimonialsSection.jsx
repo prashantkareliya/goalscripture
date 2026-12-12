@@ -6,7 +6,7 @@ import { TESTIMONIALS } from "@/data/company";
 
 export function TestimonialsSection() {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-14 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="Client Voices"
@@ -14,11 +14,13 @@ export function TestimonialsSection() {
           align="center"
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {/* Three columns are too narrow for the serif quotes on tablets, so
+            they stack until lg; capped width keeps lines readable meanwhile. */}
+        <div className="mx-auto mt-8 grid max-w-2xl gap-5 sm:mt-12 sm:gap-6 lg:max-w-none lg:grid-cols-3">
           {TESTIMONIALS.map((item, idx) => (
             <RevealOnScroll key={item.id} variant="up" delayMs={idx * 100}>
               <Card className="flex h-full flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
-                <p className="font-serif text-lg leading-relaxed text-[var(--ink-primary)]">
+                <p className="font-serif text-base leading-relaxed sm:text-lg text-[var(--ink-primary)]">
                   “{item.quote}”
                 </p>
 
