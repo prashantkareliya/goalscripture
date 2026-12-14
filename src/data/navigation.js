@@ -2,7 +2,8 @@ import { SERVICES } from "@/data/services";
 
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
+  // `menu` adds a drop-down listing every service.
+  { label: "Services", href: "/services", menu: "services" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -13,6 +14,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "About us", href: "/about" },
       { label: "Our services", href: "/services" },
+      { label: "Portfolio", href: "/portfolio" },
       { label: "How we work", href: "/services#process" },
       { label: "Contact", href: "/contact" },
     ],

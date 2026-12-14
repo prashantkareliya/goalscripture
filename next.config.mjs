@@ -1,13 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Hide the Next.js DevTools button ("N") shown in development. Errors still
+  // appear when they happen. Has no effect on the production site.
+  devIndicators: false,
   images: {
     unoptimized: true,
   },
-  // The Portfolio and Journal pages were removed; send old links somewhere
-  // useful. Temporary (307) so these paths can be reused later.
+  // The Journal pages were removed; send old links somewhere useful.
+  // Temporary (307) so the path can be reused later.
   redirects() {
     return [
-      { source: "/portfolio/:path*", destination: "/services", permanent: false },
       { source: "/blog/:path*", destination: "/about", permanent: false },
     ];
   },

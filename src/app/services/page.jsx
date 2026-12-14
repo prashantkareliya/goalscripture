@@ -1,5 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { EngagementModels } from "@/components/sections/EngagementModels";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { ProcessTimeline } from "@/components/sections/ProcessTimeline";
 import { Icon } from "@/components/ui/Icon";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -93,9 +95,13 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <div className="border-t border-line bg-surface">
+      <div className="border-t border-line">
         <ProcessTimeline />
       </div>
+      <div className="border-t border-line">
+        <EngagementModels />
+      </div>
+      <FaqSection />
       <CtaBanner />
     </>
   );

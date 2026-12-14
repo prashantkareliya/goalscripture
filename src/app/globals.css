@@ -8,6 +8,8 @@
   --color-brand: #3b4cf0;
   --color-brand-dark: #2b39c9;
   --color-brand-soft: #eef0fe;
+  /* Lighter tint of the brand blue for text and accents on navy. */
+  --color-brand-light: #8d98ff;
   --color-navy: #0b1638;
   --color-navy-light: #16244f;
   --color-ink: #0f1b3d;

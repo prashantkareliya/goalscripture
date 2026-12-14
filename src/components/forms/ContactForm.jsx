@@ -4,9 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { SERVICES } from "@/data/services";
-import { validateContactPayload } from "@/lib/validators";
-
-const NOT_SURE = "Not sure yet / other";
+import { MAX_LENGTH, NOT_SURE, validateContactPayload } from "@/lib/validators";
 
 const INITIAL_FORM = {
   name: "",
@@ -15,6 +13,8 @@ const INITIAL_FORM = {
   company: "",
   service: NOT_SURE,
   message: "",
+  // Honeypot: hidden from people; bots that fill it in are ignored.
+  website: "",
 };
 
 // 16px text on phones stops iOS Safari from zooming into focused fields.
@@ -114,7 +114,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-xl border border-line bg-white p-5 shadow-[0_12px_36px_-24px_rgba(11,22,56,0.2)] sm:p-8"
+      className="relative rounded-xl border border-line bg-white p-5 shadow-[0_12px_36px_-24px_rgba(11,22,56,0.2)] sm:p-8"
     >
       <h2 className="text-xl font-semibold text-ink">Send us a message</h2>
       <p className="mt-1 text-sm text-muted">
@@ -124,6 +124,7 @@ export function ContactForm() {
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <Field id="contact-name" label="Full name" required error={errors.name}>
           <input
+            maxLength={MAX_LENGTH.name}
             id="contact-name"
             type="text"
             autoComplete="name"
@@ -137,6 +138,7 @@ export function ContactForm() {
 
         <Field id="contact-email" label="Email" required error={errors.email}>
           <input
+            maxLength={MAX_LENGTH.email}
             id="contact-email"
             type="email"
             autoComplete="email"
@@ -162,9 +164,10 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id="contact-company" label="Company">
+        <Field id="contact-company" label="Company" error={errors.company}>
           <input
             id="contact-company"
+            maxLength={MAX_LENGTH.company}
             type="text"
             autoComplete="organization"
             value={form.company}
@@ -204,6 +207,7 @@ export function ContactForm() {
           >
             <textarea
               id="contact-message"
+              maxLength={MAX_LENGTH.message}
               rows={5}
               value={form.message}
               onChange={update("message")}
@@ -214,6 +218,19 @@ export function ContactForm() {
             />
           </Field>
         </div>
+      </div>
+
+      {/* Honeypot field, kept off-screen and out of the tab order */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="contact-website">Leave this field empty</label>
+        <input
+          id="contact-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={update("website")}
+        />
       </div>
 
       {status === "error" && (

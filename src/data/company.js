@@ -6,8 +6,10 @@ export const COMPANY_INFO = {
   phone: "099747 23326",
   // International format for tel: links (India, leading trunk 0 dropped).
   phoneHref: "+919974723326",
+  // WhatsApp chat link (same number, digits only with country code).
+  whatsappHref: "https://wa.me/919974723326",
   // Short form used where space is tight.
-  location: "Nikol, Ahmedabad",
+  location: "Ahmedabad, Gujarat",
   address: [
     "Hindva Pride, 104, Amar Jawan Cir,",
     "nr. Sankalp School Road, Nikol,",
@@ -80,7 +82,7 @@ export const TECHNOLOGIES = [
   },
   {
     group: "Mobile",
-    items: ["React Native", "Expo", "SQLite"],
+    items: ["Flutter", "Dart", "React Native", "SQLite"],
   },
   {
     group: "Backend",
@@ -93,5 +95,111 @@ export const TECHNOLOGIES = [
   {
     group: "Testing",
     items: ["Playwright", "Vitest", "k6", "OpenTelemetry"],
+  },
+];
+
+// Industries, each backed by projects in src/data/projects.js (by slug).
+export const INDUSTRIES = [
+  {
+    icon: "restaurant",
+    title: "Restaurants & food service",
+    body: "Ordering, billing, kitchen and loyalty systems for restaurants, cloud kitchens and food counters.",
+    projects: ["billji", "digital-loyalty"],
+  },
+  {
+    icon: "education",
+    title: "Education & e-learning",
+    body: "Learning platforms with courses, progress tracking and connections to employers.",
+    projects: ["front-tier"],
+  },
+  {
+    icon: "health",
+    title: "Healthcare & care services",
+    body: "Apps that support families, patients and caregivers with information and services.",
+    projects: ["pregnancy-odyssey", "noble-hands"],
+  },
+  {
+    icon: "retail",
+    title: "Retail & customer loyalty",
+    body: "Loyalty programmes and customer apps that keep people coming back to a business.",
+    projects: ["digital-loyalty"],
+  },
+  {
+    icon: "media",
+    title: "Media & entertainment",
+    body: "Streaming and listener apps that bring content and audience interaction to mobile.",
+    projects: ["shuddh-desi-radio"],
+  },
+  {
+    icon: "apps",
+    title: "Consumer & productivity apps",
+    body: "Everyday Android and iOS apps that help people organise their phones and their time.",
+    projects: ["tidypigeon"],
+  },
+];
+
+export const ENGAGEMENT_MODELS = [
+  {
+    icon: "briefcase",
+    title: "Fixed-price project",
+    bestFor: "Clear requirements and a defined scope",
+    points: [
+      "Agreed scope, timeline and cost up front",
+      "Payments tied to delivered milestones",
+      "Ideal for websites, MVPs and new apps",
+    ],
+  },
+  {
+    icon: "users",
+    title: "Dedicated developers",
+    bestFor: "Ongoing work and growing products",
+    points: [
+      "Developers working full time on your product",
+      "They join your tools, meetings and workflow",
+      "Scale the team up or down as needs change",
+    ],
+  },
+  {
+    icon: "clock",
+    title: "Time & material",
+    bestFor: "Evolving scope and continuous improvements",
+    points: [
+      "Pay for the hours actually worked",
+      "Change priorities at any time",
+      "Detailed timesheets and regular reports",
+    ],
+  },
+];
+
+export const FAQS = [
+  {
+    question: "How much does it cost to build a website or app?",
+    answer:
+      "It depends on the features, the platforms and the design you need. After a free consultation we send a written proposal with the scope, timeline and cost, so you know the price before any work starts.",
+  },
+  {
+    question: "How long does a typical project take?",
+    answer:
+      "Your proposal includes a timeline. Smaller websites usually take a few weeks, while larger web and mobile applications take a few months. We deliver in milestones, so you see working software early.",
+  },
+  {
+    question: "Do you build apps for both Android and iOS?",
+    answer:
+      "Yes. We build cross-platform apps with Flutter, so one codebase runs on Android and iOS. We also handle publishing to Google Play and the App Store.",
+  },
+  {
+    question: "Who owns the source code?",
+    answer:
+      "You do. The source code, cloud accounts and documentation belong to you, so your own team or another partner can take over at any time.",
+  },
+  {
+    question: "Do you work with clients outside India?",
+    answer:
+      "Yes. Our portfolio includes projects for clients in the UK and Romania as well as India. We work together over email, phone and video calls.",
+  },
+  {
+    question: "Do you provide support after launch?",
+    answer:
+      "Yes. We stay available for bug fixes, updates and new features once your product is live, either as needed or through an ongoing maintenance arrangement.",
   },
 ];

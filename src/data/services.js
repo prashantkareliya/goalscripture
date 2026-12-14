@@ -19,15 +19,15 @@ export const SERVICES = [
     icon: "mobile",
     title: "Mobile App Development",
     summary:
-      "iOS and Android apps from a single codebase, built with React Native.",
+      "iOS and Android apps from a single codebase, built with Flutter.",
     description:
       "We build cross-platform mobile apps that work reliably, including offline use, secure sign-in and push notifications, and we handle publishing to the App Store and Google Play.",
     includes: [
-      "iOS and Android apps with React Native and Expo",
+      "iOS and Android apps with Flutter",
       "Offline data storage and sync",
       "App Store and Google Play publishing",
     ],
-    technologies: ["React Native", "Expo", "SQLite"],
+    technologies: ["Flutter", "Dart", "React Native", "SQLite"],
   },
   {
     slug: "cloud-devops",

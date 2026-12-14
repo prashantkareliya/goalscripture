@@ -27,18 +27,19 @@ export function ServicesOverview() {
             <RevealOnScroll key={service.slug} delayMs={(idx % 4) * 60}>
               <Link
                 href={`/services#${service.slug}`}
-                className="group flex h-full flex-col rounded-xl border border-line bg-white p-6 transition-[border-color,box-shadow] duration-200 hover:border-brand/40 hover:shadow-[0_12px_32px_-18px_rgba(11,22,56,0.25)]"
+                // On hover the card fills with navy, like the reference sites.
+                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white p-6 transition-[background-color,border-color,box-shadow] duration-300 hover:border-navy hover:bg-navy hover:shadow-[0_20px_40px_-20px_rgba(11,22,56,0.6)]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                  <Icon name={service.icon} className="h-[22px] w-[22px]" />
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+                  <Icon name={service.icon} className="h-6 w-6" />
                 </span>
-                <h3 className="mt-5 text-[1.05rem] font-semibold leading-snug text-ink">
+                <h3 className="mt-5 text-[1.05rem] font-semibold leading-snug text-ink transition-colors duration-300 group-hover:text-white">
                   {service.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-body">
+                <p className="mt-2 flex-1 text-sm leading-6 text-body transition-colors duration-300 group-hover:text-white/70">
                   {service.summary}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors duration-300 group-hover:text-brand-light">
                   Learn more
                   <Icon
                     name="arrow"

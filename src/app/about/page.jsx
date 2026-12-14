@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { IndustriesSection } from "@/components/sections/IndustriesSection";
 import { ReasonsSection } from "@/components/sections/ReasonsSection";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -28,7 +29,7 @@ const PRINCIPLES = [
 
 const FACTS = [
   { label: "Founded", value: String(COMPANY_INFO.founded) },
-  { label: "Headquarters", value: "Nikol, Ahmedabad, Gujarat" },
+  { label: "Address", value: "Ahmedabad, Gujarat" },
   { label: "Clients", value: "India and international" },
   { label: "Focus", value: "Web, mobile, cloud and AI" },
 ];
@@ -110,6 +111,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <IndustriesSection />
       <ReasonsSection />
       <CtaBanner />
     </>
