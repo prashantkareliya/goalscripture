@@ -1,10 +1,48 @@
+// Technology stacks for web and mobile, grouped. Shared with the home page
+// technology tabs (see TECHNOLOGIES in company.js).
+export const WEB_TECHNOLOGIES = {
+  Frontend: [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Angular",
+    "Vue.js",
+    "Nuxt",
+    "Redux",
+    "Tailwind CSS",
+    "Bootstrap",
+    "Material UI",
+  ],
+  Backend: ["Node.js", "Express.js", "NestJS", "PHP", "Laravel", "Python", "Django", "REST APIs", "GraphQL"],
+  Databases: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Redis"],
+  "CMS & e-commerce": ["WordPress", "Shopify", "Headless CMS"],
+};
+
+export const MOBILE_TECHNOLOGIES = {
+  "Cross-platform": ["Flutter", "Dart", "React Native", "Expo", "Ionic"],
+  Android: ["Kotlin", "Java", "Jetpack Compose", "Android SDK"],
+  iOS: ["Swift", "SwiftUI", "Objective-C", "iOS SDK"],
+  "Backend & services": [
+    "Firebase",
+    "Firebase Cloud Messaging",
+    "SQLite",
+    "REST APIs",
+    "GraphQL",
+    "Google Maps SDK",
+    "In-app purchases",
+  ],
+};
+
 export const SERVICES = [
   {
     slug: "web-development",
     icon: "code",
     title: "Web Application Development",
     summary:
-      "Custom web applications, portals and SaaS products built with React and Next.js.",
+      "Custom web applications, portals and SaaS products built with React, Next.js, Angular and Node.js.",
     description:
       "We build fast, accessible web applications, from customer portals and business dashboards to complete SaaS products. We can start from scratch or improve a system you already have.",
     includes: [
@@ -12,22 +50,23 @@ export const SERVICES = [
       "Responsive layouts for desktop, tablet and mobile",
       "Performance and search engine optimization",
     ],
-    technologies: ["React", "Next.js", "Node.js", "Tailwind CSS"],
+    technologies: WEB_TECHNOLOGIES,
   },
   {
     slug: "mobile-apps",
     icon: "mobile",
     title: "Mobile App Development",
     summary:
-      "iOS and Android apps from a single codebase, built with Flutter.",
+      "iOS and Android apps built with Flutter, React Native or native Swift and Kotlin.",
     description:
-      "We build cross-platform mobile apps that work reliably, including offline use, secure sign-in and push notifications, and we handle publishing to the App Store and Google Play.",
+      "We build cross-platform and native mobile apps that work reliably, including offline use, secure sign-in and push notifications, and we handle publishing to the App Store and Google Play.",
     includes: [
-      "iOS and Android apps with Flutter",
+      "Cross-platform apps with Flutter or React Native",
+      "Native apps with Swift (iOS) and Kotlin (Android)",
       "Offline data storage and sync",
       "App Store and Google Play publishing",
     ],
-    technologies: ["Flutter", "Dart", "React Native", "SQLite"],
+    technologies: MOBILE_TECHNOLOGIES,
   },
   {
     slug: "cloud-devops",

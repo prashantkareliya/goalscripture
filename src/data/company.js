@@ -1,3 +1,5 @@
+import { MOBILE_TECHNOLOGIES, WEB_TECHNOLOGIES } from "@/data/services";
+
 export const COMPANY_INFO = {
   name: "GoalScripture Technologies",
   shortName: "GoalScripture",
@@ -78,15 +80,16 @@ export const PROCESS_STEPS = [
 export const TECHNOLOGIES = [
   {
     group: "Web",
-    items: ["React", "Next.js", "Tailwind CSS", "JavaScript"],
+    items: [...WEB_TECHNOLOGIES.Frontend, ...WEB_TECHNOLOGIES["CMS & e-commerce"]],
   },
   {
     group: "Mobile",
-    items: ["Flutter", "Dart", "React Native", "SQLite"],
+    items: Object.values(MOBILE_TECHNOLOGIES).flat(),
   },
   {
     group: "Backend",
-    items: ["Node.js", "Python", "PostgreSQL", "GraphQL", "Redis"],
+    // Union of the web backend and database stacks, without duplicates.
+    items: [...new Set([...WEB_TECHNOLOGIES.Backend, ...WEB_TECHNOLOGIES.Databases])],
   },
   {
     group: "Cloud & DevOps",

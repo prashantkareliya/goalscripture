@@ -1,35 +1,35 @@
-"use client";
-
-import { useId, useRef, useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Tabs } from "@/components/ui/Tabs";
+import { TechLogo } from "@/components/ui/TechLogo";
 import { TECHNOLOGIES } from "@/data/company";
-import { cn } from "@/lib/cn";
 
-/** Technologies grouped into tabs (WAI-ARIA tabs pattern with arrow-key support). */
+function LogoGrid({ items }) {
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
+      {items.map((tech) => (
+        <li
+          key={tech}
+          className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-white px-3 py-6 text-center transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_16px_32px_-22px_rgba(11,22,56,0.45)]"
+        >
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface">
+            <TechLogo name={tech} className="h-7 w-7" />
+          </span>
+          <span className="text-sm font-semibold leading-tight text-ink">{tech}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function TechnologiesSection() {
-  const [active, setActive] = useState(0);
-  const tabRefs = useRef([]);
-  const baseId = useId();
-
-  const onKeyDown = (event) => {
-    const last = TECHNOLOGIES.length - 1;
-    const next = {
-      ArrowRight: active === last ? 0 : active + 1,
-      ArrowLeft: active === 0 ? last : active - 1,
-      Home: 0,
-      End: last,
-    }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    setActive(next);
-    tabRefs.current[next]?.focus();
-  };
-
-  const group = TECHNOLOGIES[active];
+  const tabs = TECHNOLOGIES.map((group) => ({
+    label: group.group,
+    panel: <LogoGrid items={group.items} />,
+  }));
 
   return (
-    <section className="py-16 sm:py-24">
+    <section className="bg-surface py-16 sm:py-24">
       <Container>
         <SectionHeading
           align="center"
@@ -37,53 +37,8 @@ export function TechnologiesSection() {
           title="Technologies we work with"
           description="Established, well-supported tools that keep your software fast, secure and maintainable for years."
         />
-
-        <div
-          role="tablist"
-          aria-label="Technology categories"
-          onKeyDown={onKeyDown}
-          className="mx-auto mt-10 flex max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1 sm:mt-12 sm:w-fit"
-        >
-          {TECHNOLOGIES.map((item, idx) => {
-            const selected = idx === active;
-            return (
-              <button
-                key={item.group}
-                ref={(el) => (tabRefs.current[idx] = el)}
-                type="button"
-                role="tab"
-                id={`${baseId}-tab-${idx}`}
-                aria-selected={selected}
-                aria-controls={`${baseId}-panel`}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => setActive(idx)}
-                className={cn(
-                  "shrink-0 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors",
-                  selected ? "bg-navy text-white shadow-sm" : "text-body hover:text-ink"
-                )}
-              >
-                {item.group}
-              </button>
-            );
-          })}
-        </div>
-
-        <div
-          role="tabpanel"
-          id={`${baseId}-panel`}
-          aria-labelledby={`${baseId}-tab-${active}`}
-          className="mx-auto mt-8 max-w-4xl"
-        >
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {group.items.map((tech) => (
-              <li
-                key={tech}
-                className="flex h-20 items-center justify-center rounded-xl border border-line bg-white px-3 text-center font-semibold text-ink shadow-[0_8px_24px_-20px_rgba(11,22,56,0.4)]"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
+        <div className="mt-10 sm:mt-12">
+          <Tabs tabs={tabs} label="Technology categories" />
         </div>
       </Container>
     </section>
