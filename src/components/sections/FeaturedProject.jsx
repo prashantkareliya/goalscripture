@@ -9,6 +9,7 @@ export function FeaturedProject({ project }) {
 
   return (
     <article
+      id={project.slug}
       aria-labelledby={`${project.slug}-title`}
       className="overflow-hidden rounded-2xl border border-line bg-white"
     >

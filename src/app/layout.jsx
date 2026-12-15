@@ -17,6 +17,10 @@ export const metadata = {
   },
   description:
     "GoalScripture Technologies is a software development company in Ahmedabad building web applications, mobile apps, cloud infrastructure and AI integrations for businesses in India and abroad.",
+  icons: {
+    icon: "/images/logos/tab-logo.png",
+    apple: "/images/logos/tab-logo.png",
+  },
 };
 
 // Next.js already emits `width=device-width, initial-scale=1`; this only adds

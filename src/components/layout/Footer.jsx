@@ -70,11 +70,11 @@ export function Footer() {
                 <Icon name="mail" className="h-4 w-4 text-white/50" />
                 {COMPANY_INFO.email}
               </a>
-              <p className="flex gap-3 leading-6">
-                <Icon name="pin" className="mt-1 h-4 w-4 text-white/50" />
+              <p className="flex gap-3 leading-5">
+                <Icon name="pin" className="mt-0.5 h-4 w-4 text-white/50" />
                 <span>
                   {COMPANY_INFO.address.map((line) => (
-                    <span key={line} className="block">
+                    <span key={line} className="block whitespace-nowrap">
                       {line}
                     </span>
                   ))}

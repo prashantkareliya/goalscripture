@@ -1,11 +1,11 @@
 import { Icon } from "@/components/ui/Icon";
 
-export function ProjectCard({ project, headingLevel: Heading = "h3" }) {
+export function ProjectCard({ project, headingLevel: Heading = "h3", id }) {
   const { name, relationship, category, description, work, platforms, technologies, link } =
     project;
 
   return (
-    <article className="flex h-full flex-col rounded-xl border border-line bg-white p-6 sm:p-7">
+    <article id={id} className="flex h-full flex-col rounded-xl border border-line bg-white p-6 sm:p-7">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="text-sm font-semibold text-brand">{category}</p>
         {relationship === "product" && (

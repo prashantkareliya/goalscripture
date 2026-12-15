@@ -14,7 +14,7 @@ export function TrustStrip() {
           {PROJECTS.map((project) => (
             <li key={project.slug}>
               <Link
-                href="/portfolio"
+                href={`/portfolio#${project.slug}`}
                 className="text-lg font-bold tracking-tight text-ink/55 transition-colors hover:text-brand"
               >
                 {project.name.replace(/\s*\(.*\)$/, "")}

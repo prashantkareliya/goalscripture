@@ -43,7 +43,7 @@ export default function PortfolioPage() {
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {clientProjects.map((project, idx) => (
               <RevealOnScroll key={project.slug} delayMs={(idx % 3) * 60}>
-                <ProjectCard project={project} />
+                <ProjectCard id={project.slug} project={project} />
               </RevealOnScroll>
             ))}
           </div>
